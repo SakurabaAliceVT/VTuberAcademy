@@ -6,9 +6,9 @@
 
 - 現在ブランチ: `codex/feature/project-initialization`（origin/masterの仕様変更をマージ済み）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: origin/masterの仕様を取り込み済み。段階1A～1Cは実装・ローカル検証・独立レビュー済み。段階1D（Compose開発環境）は次の先行可能タスク。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
+- 作業ツリー: origin/masterの仕様を取り込み済み。段階1A～1Cは実装・ローカル検証・独立レビュー済み。段階1D（Compose開発環境）は実装候補・Compose構文確認済み、Dockerサービス起動と独立レビュー待ち。Docker Engineが起動しておらず、サービスの起動確認は未実施。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
 - レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成は `docs/reviews/TS-STAGE0-PLAN.md`、Stage 1Aは `docs/reviews/STAGE1A-REVIEW.md`、Stage 1Bは `docs/reviews/STAGE1B-REVIEW.md`、Stage 1Cは `docs/reviews/STAGE1C-REVIEW.md`。
-- 実装タスク: Stage 1A～1Cは独立レビュー承認済み。Stage 1Dは未着手。正式な完了タスクはなし。origin/master由来の仕様はCodex管理ブランチへ取り込み済み。
+- 実装タスク: Stage 1A～1Cは独立レビュー承認済み。Stage 1Dは実装候補・Compose構文確認済み、Engine起動不能のためサービス実行検証は未実施、独立レビュー待ち。正式な完了タスクはなし。origin/master由来の仕様はCodex管理ブランチへ取り込み済み。
 - Stage 1Aの型検査/lint/unit test/build: `pnpm verify` 成功（Node 24.21.0/pnpm 11.25.0）。これはローカルスケルトンの確認で、T31/T32実機検証ではない。
 - レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画文書のみ）。Stage 1Aは `827e4d292defb25c6ca7669447bf619ca61294dddc7454eeb0c2959f3874fd55`、Stage 1Bは `a1a8255af216b1a0e0417c848f52c1bd7c31856c9871f7827a6aea60ea0ef635`、Stage 1Cは `7eaf5a2ff0a5bb9d4bd6a80f3865665f084179cc41a341ebf9d1324f261117c6` でAPPROVED。
 - push / PR: push状態はローカル `.git/codex/branch-ownership.json` に記録。PR未発行。masterへの変更なし。
@@ -18,7 +18,7 @@
 | 段階 | タスク | 状態 | 依存・次の作業 |
 |---|---|---|---|
 | 0 | OneComme SDK・規約・OBS・OAuth検証 (T31) と通信境界 (T32) | 計画レビュー済み、実機未検証 | `docs/decisions/0001-stage0-validation-plan.md` の行列を実施 |
-| 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 分割実施中（1A～1Cレビュー済み） | 依存関係と実機待ちは `docs/development/STAGE1-DEPENDENCY-MAP.md` を参照。Stage 1全体とリリースゲートはT31/T32待ち |
+| 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 分割実施中（1A～1Cレビュー済み、1Dレビュー待ち） | 依存関係と実機待ちは `docs/development/STAGE1-DEPENDENCY-MAP.md` を参照。Stage 1全体とリリースゲートはT31/T32待ち |
 | 2–13 | TASKS.md記載の実装 | 未着手 | 先行段階の完了後 |
 
 ## 環境確認
