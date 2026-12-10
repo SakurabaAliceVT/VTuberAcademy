@@ -6,7 +6,7 @@
 
 - 現在ブランチ: `codex/feature/project-initialization`（remote `origin/codex/feature/project-initialization` と同期）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: クリーン。段階0検証計画の文書レビューはAPPROVED。T31実機検証は未実施。
+- 作業ツリー: 計画文書はコミット済み。非公開WebSocket APIを使わない制約を明記した改訂の独立レビュー待ち。T31実機検証は未実施。
 - レビュー履歴: 最終APPROVED後にレビュー記録 `a15f5af0514d35c4f76f19ac72e5f3ad3216ec99ad9732866ff5904ae05a6a3b` を追加。
 - 実装済みタスク: なし。
 - 完了した技術検証: なし。
