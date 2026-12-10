@@ -1,34 +1,32 @@
 # 開発進捗
 
-更新日: 2026-12-10 (JST)
+更新日: 2026-12-11 (JST)
 
 ## 状態
 
-- 現在ブランチ: `codex/feature/project-initialization`（分岐元 `origin/master`）
+- 現在ブランチ: `codex/feature/project-initialization`（origin/masterの仕様変更をマージ済み）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: クリーン。T31計画文書と非公開WebSocket API制約の改訂レビューはAPPROVED。T31実機検証は未実施。
-- レビュー履歴: 6回（CHANGES_REQUESTED後に修正し最終APPROVED）。詳細は `docs/reviews/STAGE0-PLAN.md`。
-- 実装済みタスク: なし。
-- 完了した技術検証: なし。
-- レビュー承認済みコミット: `881dd92a7a7b5a17cd985a8eb57a7f1cc9a0ef1bb7bf4e5f6984d3657524574a`（計画文書のみ）。
-- push / PR: レビュー承認済みの文書改訂をCodex管理ブランチにpush済み。PR未発行（T31未完了）。最新push状態はローカル `.git/codex/branch-ownership.json` を参照。
+- 作業ツリー: upstream仕様を `a0d87cd` で取り込み済み。Stage 0/1計画をTypeScript/Express/T32に改訂中（独立レビュー前）。
+- レビュー履歴: 旧T31計画の承認記録は `docs/reviews/STAGE0-PLAN.md`。今回の更新計画はレビュー待ち。
+- 実装済みタスク: なし。master由来の仕様変更を現Codex管理ブランチへマージ済み。
+- 完了した技術検証: なし。T31/T32は実機未検証。
+- レビュー承認済みコミット: 旧計画案のみ。今回のTypeScript/Express/T32改訂は未レビュー。
+- push / PR: origin/masterを含むマージはローカルCodex管理ブランチ上のみ。今回の変更はレビュー後にCodex管理ブランチへpushする。masterへの変更なし。PR未発行。
 
 ## タスク
 
 | 段階 | タスク | 状態 | 依存・次の作業 |
 |---|---|---|---|
-| 0 | わんコメSDK・規約・OBS・OAuth 検証 (T31) | 計画中、実機未検証 | Windows実機とわんコメ/OBSの版、許可されたテスト用アカウント・チャンネルを用意し、`docs/decisions/0001-stage0-validation-plan.md` の手順を実施 |
-| 1 | Maven/Nuxt/CI/Compose/OpenAPI 骨格 | 提案のみ | 段階0の成立性確認後に構築 |
+| 0 | OneComme SDK・規約・OBS・OAuth検証 (T31) と通信境界 (T32) | 計画改訂中、実機未検証 | `docs/decisions/0001-stage0-validation-plan.md` の行列を実施 |
+| 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 提案のみ | T31/T32完了後に構築 |
 | 2–13 | TASKS.md記載の実装 | 未着手 | 先行段階の完了後 |
 
 ## 環境確認
 
-- Git 2.47.1.windows.2。ローカル `master` と `origin/master` は初回確認時同一。
-- 作業ツリー・indexに既存変更なし。
-- `gh` がPATH上に存在せず、GitHub CLI認証状態・リポジトリ権限・リモートPR情報は確認できていない。
-- `git fetch origin` は成功。取得後に `origin/master` との差分は認められなかった。
-- Git author: SakurabaAliceVT / sakurahaarisu@mail.meigetsu.jp。
-- 既存の `docs/development/`, `docs/reviews/`, `docs/decisions/` およびアプリ実装は確認されなかった。
+- 作業開始時は作業ツリー・indexともclean。
+- `gh` はPATH上に見つからない。GitHub CLIの認証状態/権限は照会不能。Codex管理リモートブランチへの前回Git pushは成功済み。
+- `git fetch origin` 成功。origin/master最新SHA `2f9b654970585040f09cbf8f99495ec2ede0339965532beaa57b32ceb42bdebe` をmerge commit `a0d87cd2d4c22ad705e5d47178762bfddb2e555508594d29f0c4fe3d313650d5` でCodex管理ブランチへ取り込み済み。
+
 
 ## 再開時
 
