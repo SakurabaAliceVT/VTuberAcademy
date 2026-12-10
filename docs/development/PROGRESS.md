@@ -4,9 +4,9 @@
 
 ## 状態
 
-- 現在ブランチ: `codex/feature/project-initialization`（remote `origin/codex/feature/project-initialization` と同期）
+- 現在ブランチ: `codex/feature/project-initialization`（最後にpushしたSHA: `4ee087e553b116973ec9e4afffba3a6acc0d6bc87f0a98a1b7945a834adc5bd1`。以降の文書改訂はローカルレビュー中の場合がある）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: 計画文書はコミット済み。非公開WebSocket APIを使わない制約を明記した改訂の独立レビュー待ち。T31実機検証は未実施。
+- 作業ツリー: クリーン。初回計画コミットはAPPROVED。非公開WebSocket APIの制約追記はレビュー中。T31実機検証は未実施。
 - レビュー履歴: 最終APPROVED後にレビュー記録 `a15f5af0514d35c4f76f19ac72e5f3ad3216ec99ad9732866ff5904ae05a6a3b` を追加。
 - 実装済みタスク: なし。
 - 完了した技術検証: なし。
