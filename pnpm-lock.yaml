@@ -84,6 +84,8 @@ importers:
 
   packages/api-contracts: {}
 
+  packages/plugin-core: {}
+
 packages:
 
   '@babel/code-frame@7.29.17':
