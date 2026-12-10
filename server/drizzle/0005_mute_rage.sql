@@ -19,6 +19,9 @@ CREATE TABLE "identity_conflicts" (
 );
 --> statement-breakpoint
 ALTER TABLE "enrollments" RENAME COLUMN "identity_conflict" TO "identity_conflict_id";--> statement-breakpoint
+ALTER TABLE "enrollments" ALTER COLUMN "identity_conflict_id" DROP DEFAULT;--> statement-breakpoint
+ALTER TABLE "enrollments" ALTER COLUMN "identity_conflict_id" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "enrollments" ALTER COLUMN "identity_conflict_id" TYPE uuid USING NULL;--> statement-breakpoint
 DROP INDEX "enrollments_active_listener_unique";--> statement-breakpoint
 ALTER TABLE "identity_conflict_enrollments" ADD CONSTRAINT "identity_conflict_enrollments_conflict_tenant_fk" FOREIGN KEY ("academy_id","conflict_id") REFERENCES "public"."identity_conflicts"("academy_id","id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "identity_conflict_enrollments" ADD CONSTRAINT "identity_conflict_enrollments_enrollment_tenant_fk" FOREIGN KEY ("academy_id","enrollment_id") REFERENCES "public"."enrollments"("academy_id","id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
