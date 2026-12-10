@@ -11,7 +11,7 @@
 - 実装タスク: Stage 1A～1D、1E-a.1～1E-a.2および`server/`統合commit `ea8725e` は独立レビュー承認済み。Stage 1DのCompose構文確認は成功、Docker Engine不在のためサービス起動は未実施。1E-a.1～1E-a.2はfake・型/ビルド検証の範囲で承認済みだが、SQLite・実OBS通信・再起動/実機切断復旧は未検証。SDK/OBS実結合はT31/T32待ち。Stage 1は引き続き分割作業中で、全体完了扱いにはしない。
 - Stage 1Aの型検査/lint/unit test/build: `pnpm verify` 成功（Node 24.21.0/pnpm 11.25.0）。これはローカルスケルトンの確認で、T31/T32実機検証ではない。
 - レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画文書のみ）。Stage 1Aは `827e4d292defb25c6ca7669447bf619ca61294dddc7454eeb0c2959f3874fd55`、Stage 1Bは `a1a8255af216b1a0e0417c848f52c1bd7c31856c9871f7827a6aea60ea0ef635`、Stage 1Cは `7eaf5a2ff0a5bb9d4bd6a80f3865665f084179cc41a341ebf9d1324f261117c6`、Stage 1Dは `eaaf2342b9d1d157a1526915ab624f30ec53a7881b0a1436f858042243d52b92`、Stage 1E-a.1は `d09c9e0cc83c0218b19f1c1d13a348188f9397db4f521b02ebedcae4591cfbb1` でAPPROVED。
-- push / PR: `origin/codex/feature/project-initialization` はserver統合・レビュー記録までの `df80877` に一致。1E-a.2実装commit `4eada02` はレビュー待ちで未push。PR未発行。masterへの変更なし。
+- push / PR: `origin/codex/feature/project-initialization` は `e0ad3c9`（1E-a.2 commit `4eada02` と独立承認記録を含む）に一致。PR未発行。masterへの変更なし。
 
 ## タスク
 
@@ -25,7 +25,7 @@
 
 - 作業開始時は作業ツリー・indexともclean。
 - `gh` はPATH上に見つからない。GitHub CLIの認証状態/権限は照会不能。Codex管理リモートブランチへの前回Git pushは成功済み。
-- `git fetch origin` 成功。今回確認したorigin/masterのHEAD `99d93244fbec00cba906e2cd93a1a11fec6e0bc43ab160e392079bef6492be71` をmerge commit `e0875fd` でCodex管理ブランチへ取り込み済み。server統合commit `ea8725e` は独立レビュー承認後にpush済み。1E-a.2は承認済みだが、push前。
+- `git fetch origin` 成功。今回確認したorigin/masterのHEAD `99d93244fbec00cba906e2cd93a1a11fec6e0bc43ab160e392079bef6492be71` をmerge commit `e0875fd` でCodex管理ブランチへ取り込み済み。server統合commit `ea8725e` と1E-a.2は独立レビュー承認後にpush済み。
 
 
 ## 再開時
