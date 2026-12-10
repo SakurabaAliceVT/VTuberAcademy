@@ -35,6 +35,6 @@ Current slice verification uses in-process Supertest with Express app factories.
 ## Next work
 
 1. Stage 1A and 1B are approved; start the next independent Stage 1 slice (1C or 1D).
-2. Proceed through 1B–1D one task/review cycle at a time, maintaining explicit mock-only status.
+2. Proceed through 1C–1D one task/review cycle at a time, maintaining explicit mock-only status.
 3. Keep 1E and affected feature acceptance pending until T31/T32 evidence is available.
 4. Do not mark Stage 1 complete or clear release gates based on scaffolding or mocks.
