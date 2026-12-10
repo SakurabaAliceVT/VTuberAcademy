@@ -1,0 +1,1 @@
+ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_conflict_active_only" CHECK ("enrollments"."identity_conflict_id" IS NULL OR "enrollments"."status" = 'ACTIVE');
