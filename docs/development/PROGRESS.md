@@ -6,11 +6,11 @@
 
 - 現在ブランチ: `codex/feature/project-initialization`
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: 計画文書はコミット済み。イベント型一覧化の指摘を改訂に反映し、独立再レビュー待ち。
-- レビュー履歴: 初回計画コミット `75960daf94a6c208ba8a3db3b75fd335ecd6d1566de9fa39c2c3d5f26ebb6362` と指摘反映コミット `617a055721561b1bea2d6feee6d83c517a43b8acde4319837ba09ee3cdba6361`。どちらも計画文書のみで、T31実機検証は未完了。
+- 作業ツリー: クリーン。段階0検証計画の文書レビューはAPPROVED。T31実機検証は未実施。
+- レビュー履歴: 4回（3回CHANGES_REQUESTED後、最終APPROVED）。詳細は `docs/reviews/STAGE0-PLAN.md`。
 - 実装済みタスク: なし。
 - 完了した技術検証: なし。
-- レビュー承認済みコミット: なし。
+- レビュー承認済みコミット: `fb556f544d066ee8d38be94441119b75ca3763d8586c9883ae00c9ced5795e5c`（計画文書のみ）。
 - push / PR: 未実施。
 
 ## タスク
