@@ -6,9 +6,9 @@
 
 - 現在ブランチ: `codex/feature/project-initialization`（origin/masterの仕様変更をマージ済み）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: origin/masterの仕様を取り込み済み。段階1A実装候補を作成、独立レビュー待ち。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
+- 作業ツリー: origin/masterの仕様を取り込み済み。段階1A実装コミット `7cbf4ce97226aed9907c60884ae397681b91176eaac8995746ff4e7328835fbf` 済み、独立レビュー待ち。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
 - レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成への改訂は `docs/reviews/TS-STAGE0-PLAN.md`。
-- 実装タスク: Stage 1A候補はローカル変更中、まだcommit/review前。正式な完了タスクはなし。origin/master由来の仕様はCodex管理ブランチへ取り込み済み。
+- 実装タスク: Stage 1A候補はcommit済み、review pending。正式な完了タスクはなし。origin/master由来の仕様はCodex管理ブランチへ取り込み済み。
 - Stage 1Aの型検査/lint/unit test/build: `pnpm verify` 成功（Node 24.21.0/pnpm 11.25.0）。これはローカルスケルトンの確認で、T31/T32実機検証ではない。
 - レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画文書のみ）。今回の段階1Aは未レビュー。
 - push / PR: push状態はローカル `.git/codex/branch-ownership.json` に記録。PR未発行。masterへの変更なし。
