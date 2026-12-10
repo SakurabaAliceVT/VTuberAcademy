@@ -4,14 +4,14 @@
 
 ## 状態
 
-- 現在ブランチ: `codex/feature/project-initialization`
+- 現在ブランチ: `codex/feature/project-initialization`（remote `origin/codex/feature/project-initialization` と同期）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
 - 作業ツリー: クリーン。段階0検証計画の文書レビューはAPPROVED。T31実機検証は未実施。
-- レビュー履歴: 4回（3回CHANGES_REQUESTED後、最終APPROVED）。詳細は `docs/reviews/STAGE0-PLAN.md`。
+- レビュー履歴: 最終APPROVED後にレビュー記録 `a15f5af0514d35c4f76f19ac72e5f3ad3216ec99ad9732866ff5904ae05a6a3b` を追加。
 - 実装済みタスク: なし。
 - 完了した技術検証: なし。
 - レビュー承認済みコミット: `fb556f544d066ee8d38be94441119b75ca3763d8586c9883ae00c9ced5795e5c`（計画文書のみ）。
-- push / PR: 未実施。
+- push / PR: 承認済み文書ブランチをpush済み（以下参照）。PR未発行（T31未完了）。
 
 ## タスク
 
