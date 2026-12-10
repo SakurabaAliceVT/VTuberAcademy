@@ -1,0 +1,1 @@
+ALTER TABLE "academies" ADD CONSTRAINT "academies_name_unique" UNIQUE("name");

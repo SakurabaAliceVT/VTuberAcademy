@@ -1,0 +1,476 @@
+{
+  "id": "275739fc-dc23-453b-bdaf-48df190414ec",
+  "prevId": "d1301db1-03c9-4d57-ba04-ace0933918eb",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.academies": {
+      "name": "academies",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "last_activity_at": {
+          "name": "last_activity_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "academies_slug_unique": {
+          "name": "academies_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        },
+        "academies_name_unique": {
+          "name": "academies_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "name"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "academies_version_positive": {
+          "name": "academies_version_positive",
+          "value": "\"academies\".\"version\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.classes": {
+      "name": "classes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "academy_id": {
+          "name": "academy_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grade_id": {
+          "name": "grade_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "numeric_fallback": {
+          "name": "numeric_fallback",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "renamed": {
+          "name": "renamed",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "roster_id": {
+          "name": "roster_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "classes_grade_tenant_fk": {
+          "name": "classes_grade_tenant_fk",
+          "tableFrom": "classes",
+          "tableTo": "grades",
+          "columnsFrom": [
+            "academy_id",
+            "grade_id"
+          ],
+          "columnsTo": [
+            "academy_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "classes_academy_id_id_pk": {
+          "name": "classes_academy_id_id_pk",
+          "columns": [
+            "academy_id",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "classes_grade_label_unique": {
+          "name": "classes_grade_label_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "academy_id",
+            "grade_id",
+            "label"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.divisions": {
+      "name": "divisions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "academy_id": {
+          "name": "academy_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "capacity": {
+          "name": "capacity",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "divisions_academy_id_academies_id_fk": {
+          "name": "divisions_academy_id_academies_id_fk",
+          "tableFrom": "divisions",
+          "tableTo": "academies",
+          "columnsFrom": [
+            "academy_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "divisions_academy_id_id_pk": {
+          "name": "divisions_academy_id_id_pk",
+          "columns": [
+            "academy_id",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "divisions_academy_kind_unique": {
+          "name": "divisions_academy_kind_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "academy_id",
+            "kind"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "divisions_capacity_positive": {
+          "name": "divisions_capacity_positive",
+          "value": "\"divisions\".\"capacity\" > 0 AND \"divisions\".\"capacity\" % 2 = 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.grades": {
+      "name": "grades",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "academy_id": {
+          "name": "academy_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "division_id": {
+          "name": "division_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "number": {
+          "name": "number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "grades_division_tenant_fk": {
+          "name": "grades_division_tenant_fk",
+          "tableFrom": "grades",
+          "tableTo": "divisions",
+          "columnsFrom": [
+            "academy_id",
+            "division_id"
+          ],
+          "columnsTo": [
+            "academy_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "grades_academy_id_id_pk": {
+          "name": "grades_academy_id_id_pk",
+          "columns": [
+            "academy_id",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "grades_division_number_unique": {
+          "name": "grades_division_number_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "academy_id",
+            "division_id",
+            "number"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.slots": {
+      "name": "slots",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "academy_id": {
+          "name": "academy_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "class_id": {
+          "name": "class_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attendance_no": {
+          "name": "attendance_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "original_index": {
+          "name": "original_index",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "override_name": {
+          "name": "override_name",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "override_gender": {
+          "name": "override_gender",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "slots_class_tenant_fk": {
+          "name": "slots_class_tenant_fk",
+          "tableFrom": "slots",
+          "tableTo": "classes",
+          "columnsFrom": [
+            "academy_id",
+            "class_id"
+          ],
+          "columnsTo": [
+            "academy_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "slots_academy_id_id_pk": {
+          "name": "slots_academy_id_id_pk",
+          "columns": [
+            "academy_id",
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "slots_class_attendance_unique": {
+          "name": "slots_class_attendance_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "academy_id",
+            "class_id",
+            "attendance_no"
+          ]
+        },
+        "slots_class_original_index_unique": {
+          "name": "slots_class_original_index_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "academy_id",
+            "class_id",
+            "original_index"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "slots_attendance_positive": {
+          "name": "slots_attendance_positive",
+          "value": "\"slots\".\"attendance_no\" > 0 AND \"slots\".\"original_index\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

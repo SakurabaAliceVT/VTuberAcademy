@@ -26,7 +26,10 @@ export const academies = pgTable("academies", {
   lastActivityAt: timestamp("last_activity_at", { withTimezone: true }),
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
   version: integer("version").default(1).notNull(),
-}, (table) => [check("academies_version_positive", sql`${table.version} > 0`)]);
+}, (table) => [
+  unique("academies_name_unique").on(table.name),
+  check("academies_version_positive", sql`${table.version} > 0`),
+]);
 
 export const divisions = pgTable("divisions", {
   id: id(), academyId: uuid("academy_id").notNull().references(() => academies.id),
