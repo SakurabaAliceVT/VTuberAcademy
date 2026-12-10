@@ -31,6 +31,7 @@ export const academies = pgTable("academies", {
 }, (table) => [
   unique("academies_name_unique").on(table.name),
   check("academies_version_positive", sql`${table.version} > 0`),
+  check("academies_status_valid", sql`${table.status} IN ('ACTIVE', 'SUSPENDED', 'PENDING_DELETION')`),
 ]);
 
 export const divisions = pgTable("divisions", {
@@ -82,6 +83,7 @@ export const slots = pgTable("slots", {
   unique("slots_class_original_index_unique").on(table.academyId, table.classId, table.originalIndex),
   foreignKey({ columns: [table.academyId, table.classId], foreignColumns: [classes.academyId, classes.id], name: "slots_class_tenant_fk" }),
   check("slots_attendance_positive", sql`${table.attendanceNo} > 0 AND ${table.originalIndex} > 0`),
+  check("slots_status_valid", sql`${table.status} IN ('AVAILABLE', 'OCCUPIED', 'RESERVED', 'REGENERATION_PENDING')`),
 ]);
 
 export const listeners = pgTable("listeners", {

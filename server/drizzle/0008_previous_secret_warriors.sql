@@ -1,0 +1,2 @@
+ALTER TABLE "academies" ADD CONSTRAINT "academies_status_valid" CHECK ("academies"."status" IN ('ACTIVE', 'SUSPENDED', 'PENDING_DELETION'));--> statement-breakpoint
+ALTER TABLE "slots" ADD CONSTRAINT "slots_status_valid" CHECK ("slots"."status" IN ('AVAILABLE', 'OCCUPIED', 'RESERVED', 'REGENERATION_PENDING'));

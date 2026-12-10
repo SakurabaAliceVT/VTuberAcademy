@@ -8,10 +8,10 @@
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
 - 作業ツリー: origin/master `99d93244` のユーザー初期 `server/` を `e0875fd` で統合し、レビュー承認済み成果物をCodex管理ブランチへpush済み。PostgreSQL選定 (`0506eb7`, `26090fc`, `f27eb44`)、段階2A接続基盤 (`428c950`, `9284707`, `55a1bb4`)、name-generator基礎 (`ad01df6`, `981a4d2`, `84750f6`) は承認済み・push済み。学園ドメインスキーマ (`215bde8`, `9fc9917`, `1182d7c`, `1f0fe28`) は独立レビュー承認済み。Docker Engine停止中のため実DB試験は未実施。T31/T32は必須・未完了。
 - レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成は `docs/reviews/TS-STAGE0-PLAN.md`、Stage 1Aは `docs/reviews/STAGE1A-REVIEW.md`、Stage 1Bは `docs/reviews/STAGE1B-REVIEW.md`、Stage 1B.1は `docs/reviews/STAGE1B1-REVIEW.md`、Stage 1Cは `docs/reviews/STAGE1C-REVIEW.md`、Stage 1Dは `docs/reviews/STAGE1D-REVIEW.md`、Stage 1E-a.1は `docs/reviews/STAGE1E-A1-REVIEW.md`、Stage 1E-a.2は `docs/reviews/STAGE1E-A2-REVIEW.md`、ユーザー初期server統合は `docs/reviews/USER-SERVER-INTEGRATION-REVIEW.md`、PostgreSQLデータアクセス選定は `docs/reviews/POSTGRESQL-DATA-ACCESS-REVIEW.md`、Stage 2A DB基盤は `docs/reviews/STAGE2A-REVIEW.md`。 学園DBスキーマは `docs/reviews/STAGE2B-SCHEMA-REVIEW.md`。
-- 実装タスク: Stage 1成果は個別レビュー承認済みだがStage 1全体は未完了。段階2Aのacademy DB基盤、name-generator別DB基盤、学園側15表の初期物理スキーマは独立レビュー承認済み。ACTIVE重複学籍はidentity_conflictsに関連づく場合のみ許可し、テナント/リスナー/アカウント複合FKと状態CHECKを設定。`pnpm verify` とDrizzle Kit schema check成功。Docker Engine不在のためmigration実適用、DB制約、同時処理、lease復旧は未検証。`academies.status` と `slots.status` はまだCHECKなし。許容値の確定は正式仕様との対応が必要で、業務状態を独断で追加しない。T31/T32実機検証は未完了・リリース前必須。
+- 実装タスク: Stage 1成果は個別レビュー承認済みだがStage 1全体は未完了。段階2Aのacademy DB基盤、name-generator別DB基盤、学園側15表の初期物理スキーマは独立レビュー承認済み。ACTIVE重複学籍はidentity_conflicts参照がある場合だけ許可し、複合テナントFKとCHECKを設定。academiesはACTIVE/SUSPENDED/PENDING_DELETION、slotsはAVAILABLE/OCCUPIED/RESERVED/REGENERATION_PENDINGを形式仕様から対応づけ、追加CHECK migration `0008` を作成。pnpm verifyとDrizzle Kit check成功。追加状態migrationはレビュー待ち。Docker Engine不在のためDB適用・制約・競合/復旧は未検証。T31/T32は未完了・リリース前必須。
 - Stage 1Aの型検査/lint/unit test/build: `pnpm verify` 成功（Node 24.21.0/pnpm 11.25.0）。これはローカルスケルトンの確認で、T31/T32実機検証ではない。
 - レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画文書のみ）。Stage 1Aは `827e4d292defb25c6ca7669447bf619ca61294dddc7454eeb0c2959f3874fd55`、Stage 1Bは `a1a8255af216b1a0e0417c848f52c1bd7c31856c9871f7827a6aea60ea0ef635`、Stage 1Cは `7eaf5a2ff0a5bb9d4bd6a80f3865665f084179cc41a341ebf9d1324f261117c6`、Stage 1Dは `eaaf2342b9d1d157a1526915ab624f30ec53a7881b0a1436f858042243d52b92`、Stage 1E-a.1は `d09c9e0cc83c0218b19f1c1d13a348188f9397db4f521b02ebedcae4591cfbb1` でAPPROVED。
-- push / PR: Codex管理リモートは `84750f6` までpush済み。学園スキーマ (`215bde8` と修正コミット) は独立レビュー承認済み・未push。PR未発行。保護対象ブランチへの変更なし。
+- push / PR: Codex管理リモートは `84750f6` までpush済み。承認済み学園スキーマ (`215bde8` と修正 `9fc9917` / `1182d7c` / `1f0fe28`) は未push。状態CHECK migration `0008` は未commit。PR未発行。保護対象ブランチへの変更なし。
 
 ## タスク
 
@@ -26,7 +26,7 @@
 
 - 実機検証待ち: OneComme SDK/権限/イベント/パッケージ/SQLite鍵保護と、学園ローカルシステム―OBSブラウザソース/ドックの実通信・切断復旧。T31/T32はリリース前必須。Stage 1E-b、SQLite永続化・プロセス再起動復旧、実機ACK・再接続は未完了。
 - 先行可能: REST契約・実行時検証、認証/認可のプロバイダー中立ロジック、PostgreSQLのデータアクセス設計・ORM/移行方式選定、DB非依存の業務ロジック。各機能の受入条件にT31/T32が含まれる場合は実装と実機検証の完了を分けて記録する。DB実行はDocker Engine状態を確認し、使えない場合は構成・モック検証に留める。
-- 次の作業: 承認済み学園スキーマをCodex管理ブランチへpush。class-name candidates、bans/audit等の残り表と入学/退学/本人統合transaction/Repositoryを分割実装する。academies/slots statusの許容値を正式仕様と照合する案を提示。Docker Engine起動後、両DB migration適用、制約、競合・lease再起動・復旧を実DBで確認。T31/T32はリリース前必須。
+- 次の作業: 現行学園スキーマとstatus mapping (`0008`) の独立レビュー。承認後push。class-name candidates、bans/audit等の残り表、入学/退学/本人統合transaction/Repositoryを分割実装する。Docker Engine起動後、両DB migration適用、制約、競合・lease再起動/復旧を実DBで確認。T31/T32はリリース前必須。
 
 ## 環境確認
 
