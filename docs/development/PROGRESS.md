@@ -6,7 +6,7 @@
 
 - 現在ブランチ: `codex/feature/project-initialization`（origin/masterの仕様変更をマージ済み）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: origin/masterの仕様を取り込み済み。段階1A～1Dは実装・ローカル検証・独立レビュー済み。段階1DのComposeサービス実行はDocker Engineが起動しておらず未検証。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
+- 作業ツリー: origin/masterの仕様を取り込み済み。段階1A～1Cは実装・ローカル検証・独立レビュー済み。段階1DはCompose構成の静的検証・独立レビュー済みだが、サービス起動はDocker Engineが起動しておらず未検証。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
 - レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成は `docs/reviews/TS-STAGE0-PLAN.md`、Stage 1Aは `docs/reviews/STAGE1A-REVIEW.md`、Stage 1Bは `docs/reviews/STAGE1B-REVIEW.md`、Stage 1Cは `docs/reviews/STAGE1C-REVIEW.md`、Stage 1Dは `docs/reviews/STAGE1D-REVIEW.md`。
 - 実装タスク: Stage 1A～1Dは独立レビュー承認済み。Stage 1DのCompose構文確認は成功、Docker Engine不在のためサービス起動は未実施。次は1E-aとしてOneComme/OBS境界の型付きポートとfakeの独立範囲を進め、SDK/OBSへの実結合はT31/T32待ちとする。正式な完了タスクはなし。origin/master由来の仕様はCodex管理ブランチへ取り込み済み。
 - Stage 1Aの型検査/lint/unit test/build: `pnpm verify` 成功（Node 24.21.0/pnpm 11.25.0）。これはローカルスケルトンの確認で、T31/T32実機検証ではない。
