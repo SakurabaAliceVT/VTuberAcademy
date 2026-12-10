@@ -25,7 +25,9 @@ T31/T32 are also release gates for every affected feature even if mocks pass. A 
 | 1D: Compose for PostgreSQL ×2 and S3-compatible service | Next | No schema/ORM decision embedded |
 | 1E: plugin SDK adapter/loader/store/OBS local transport | Waiting on T31/T32 evidence | Interface design and fake implementations can be separate, but must not claim integration success |
 
-Current slice verification uses in-process Supertest with Express app factories. It uses no live database, OneComme SDK, OBS, OAuth, or external event source. These are local HTTP handler unit tests with no external-system mock; they are not T31/T32.
+## Verification evidence by slice
+
+Stage 1B uses in-process Supertest with Express app factories. These local HTTP handler unit tests use no external-system mock and no live database, OneComme SDK, OBS, OAuth, or event source; they are not T31/T32 evidence. Stage 1C uses Nuxt typecheck, Vue lint, and production builds to verify the local application shells. These framework checks also establish no external integration capability and are not T31/T32 evidence.
 
 ## Current slice environment
 
@@ -35,6 +37,6 @@ Current slice verification uses in-process Supertest with Express app factories.
 ## Next work
 
 1. Stage 1A–1C are approved; proceed to the next independent Stage 1 slice (1D).
-2. Proceed through 1C–1D one task/review cycle at a time, maintaining explicit mock-only status.
+2. Proceed with 1D next, one task/review cycle at a time, maintaining explicit mock-only status.
 3. Keep 1E and affected feature acceptance pending until T31/T32 evidence is available.
 4. Do not mark Stage 1 complete or clear release gates based on scaffolding or mocks.
