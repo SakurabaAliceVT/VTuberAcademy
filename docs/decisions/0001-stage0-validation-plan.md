@@ -81,6 +81,6 @@ OBSブラウザソースとカスタムブラウザドックは、OBS本体やOn
 - CI案はpnpm lockfile固定、各workspaceの型検査/lint/test/build、OpenAPI契約差分、秘密検査を含める。DB統合はPostgreSQL実DBを使う。テストツールの具体版はStage 1で決定する。
 - PluginはOneComme SDK adapterと学園ローカルシステムを論理分離し、OneCommeのライフサイクル内で動かす。新規の常駐アプリは作らない。OneCommeが読込可能なモジュール形式/配置へのTypeScript buildも確認する。SQLite driver/Express local hostの互換性はT31/T32通過前に固定しない。
 - OBSローカル通信はREST/ポーリングを初期案とする。具体的に必要なpush要件が実証された箇所だけexpress-wsを検討する。アーキテクチャ、API、ONECOMME_PLUGIN、UI/SECURITY仕様に沿って通信相手と権限をテストする。
-- Compose、CI、OpenAPI、サンプル環境変数は秘密を含めず作成する。実装開始前にT31/T32を完了し、段階1の初回コミットには要件ID/TテストIDを付記する。
+- Compose、CI、OpenAPI、サンプル環境変数は秘密を含めず作成する。Stage 1全体の完了はT31/T32の完了を待つが、直接依存しないStage 1の分割タスクは `docs/development/STAGE1-DEPENDENCY-MAP.md` に従い先行実施できる。OneComme/OBS依存部とリリース判定はT31/T32必須。各実装コミットには要件ID/TテストIDを付記する。
 
 この構成案は要件との整合案であり、ビルド・Node runtime互換性・ORM/SQLite driver・OBS通信を検証していない。採択や実装完了を意味しない。
