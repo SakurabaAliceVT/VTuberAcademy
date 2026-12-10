@@ -1,14 +1,21 @@
 # アーキテクチャ設計
 ## コンポーネント
-1. academy-server: Java/Spring Boot、PostgreSQL、JPA、Flyway、Spring Security。学園/学籍/認証/申請/名簿メタデータ/写真/誕生日/監査。テナント単位認可。
-2. name-generator: Java/Spring Boot、独立DB・プロセス。氏名と名簿生成のみ、学園本体の識別情報を不要にする。
-3. admin-web: Nuxt。共同学園運営・システム管理を権限で分離。入学確定UIなし。
-4. public-web: Nuxt。任意公開情報、認証済本人の管理画面。
-5. onecomme-plugin: わんコメ内で動作。コメント処理、ローカルキャッシュ、ローカルDB、OBSオーバーレイ・ドック。独立常駐アプリ禁止。
+1. academy-server: TypeScript/Node.js LTS/Express、PostgreSQL。認証・認可は専用ミドルウェアと業務サービスで実装。学園/学籍/認証/申請/名簿メタデータ/写真/誕生日/監査。テナント単位認可。
+2. name-generator: TypeScript/Node.js LTS/Express、独立PostgreSQL DB・プロセス。氏名と名簿生成のみ、学園本体の識別情報を不要にする。
+3. admin-web: TypeScript/Nuxt。共同学園運営・システム管理を権限で分離。入学確定UIなし。
+4. public-web: TypeScript/Nuxt。任意公開情報、認証済本人の管理画面。
+5. onecomme-plugin: TypeScriptで実装し、わんコメ内で動作。論理的にはSDK連携アダプター（イベント取得・表示名変換）と学園ローカルシステム（業務処理、キャッシュ、SQLite、表示キュー、来場管理、OBS向け通信）を分離する。独立常駐アプリ禁止。
 ## 通信・障害境界
 ブラウザ→HTTPS→main; plugin→HTTPS→main; main→内部HTTPS→generator; main→S3互換。generatorへの作成要求は202+creationId、非同期処理、mainがポーリングし検証・原本格納・DB登録後ACK。ACK失敗は再試行、重複作成は冪等キーで回避。生成結果はACKまで保持、ACKから30日で削除。未ACK滞留監視。DBトランザクション中に外部HTTPを待たない。ジョブはDB永続状態とリースで再起動継続。生成停止時は空席・予備を消費し補充アラート、空席が尽きたら待機。原本は上書き不可、checksum照合、孤立オブジェクトの回収は遅延・監査付き。
+## 通信経路とWebSocketの適用範囲
+- 管理Web・公開Webとメインサーバー：HTTPS REST。
+- メインサーバーと名簿生成サーバー：内部HTTPS REST、creationIdによる非同期ポーリング。WebSocket不要。
+- 学園ローカルシステムとメインサーバー：HTTPS REST、定期ポーリング。学園更新通知のためのWebSocketは使用しない。
+- わんコメ本体とプラグイン：公開プラグインSDKを使用。非公開WebSocket APIへの直接接続は禁止。
+- 学園ローカルシステムとOBSブラウザソース・カスタムブラウザドック：ローカル通信。初期状態取得、操作要求、表示イベント、状態更新、ACK、再接続を扱う。WebSocketを採用する場合のサーバーはExpress＋express-wsとする。具体的な通信方式とプラグイン内でのホスト可否はSDK/OBS実機検証で確定する。WebSocketの新規導入自体は必須ではない。
+- OBS本体との直接通信、obs-websocket APIの利用は要求しない。
 ## 実装構成（技術選択）
-Maven multi-moduleは共通ビルドのみ、各サービス独立デプロイ。domain/application/infrastructure/webを分離、DTOとEntityを混同しない。DBは論理的にも物理的接続権限を分離。REST /api/v1、OpenAPI生成。時刻UTC保存、画面JST、日付はLocalDate。UUID内部ID。構成値・秘密は環境注入。開発用ComposeはPG×2とS3互換・サービスを含む。本番構成は負荷実測後決定。固定のクラウド製品は要求しない。
+pnpm WorkspacesによるTypeScriptモノレポ（apps/academy-server, apps/name-generator, apps/admin-web, apps/public-web, apps/onecomme-plugin, packages/api-contracts等）。共通ビルド・型共有と独立デプロイを両立する。tsconfig strictを有効化。Expressのroutes/controllers、application/services、domain、repositories/infrastructure、middlewareを分離し、Controllerから直接DBを操作しない。通信境界で実行時バリデーションを行い、DTOとDBモデルを分離する。ORM・マイグレーションツールは別途選定。DBは論理的にも物理的接続権限を分離。REST /api/v1、OpenAPI生成。時刻UTC保存、画面JST、日付のみの値はISO 8601 YYYY-MM-DD文字列または同等の日付専用型とし、時刻やタイムゾーン変換を混入させない。UUID内部ID。構成値・秘密は環境注入。開発用ComposeはPG×2とS3互換・サービスを含む。本番構成は負荷実測後決定。固定のクラウド製品は要求しない。
 ## 同時実行
 学園→学年→クラス→席の順で行ロック、同一学園学籍/申請は一意制約、競合は409で再取得。生成や写真更新等外部I/Oはジョブ化。操作キーと結果を記録し同一要求の再送で副作用を増やさない。ローカルイベントは24時間以内再送、期限切れ可視化。ログにはコメント本文禁止。
 ## 監視と復旧

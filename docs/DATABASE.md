@@ -1,6 +1,6 @@
 # データベース設計
 ## 共通
-PostgreSQL、UUID PK、UTC timestamptz、楽観version。テナント参照は(academy_id,id)複合FKで他学園混入を拒否。個人情報は最小限。以下論理スキーマをFlyway DDLに具体化する。NOT NULLは原則、任意項目のみNULL。状態列はCHECK。削除は明示した期限/依存順に行う。
+PostgreSQL、UUID PK、UTC timestamptz、楽観version。テナント参照は(academy_id,id)複合FKで他学園混入を拒否。個人情報は最小限。以下論理スキーマをバージョン管理されたSQLマイグレーション（TypeScript環境で選定するツール）に具体化する。ORMの選定は保留し、DBエンジン・制約・排他制御・復旧要件は変更しない。NOT NULLは原則、任意項目のみNULL。状態列はCHECK。削除は明示した期限/依存順に行う。
 |テーブル|主要列・制約|
 |---|---|
 |academies|id,name unique,slug unique,type,status,created_at,last_activity_at,deleted_at,version|

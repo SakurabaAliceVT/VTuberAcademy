@@ -30,3 +30,6 @@ GET /public/academies/{slug}、GET /public/academies/{slug}/roster?division&grad
 ## 認証・generator
 POST /auth/passkey/registration/options, /verify; /authentication/options,/verify; POST /auth/recovery/request,/complete; POST /auth/logout。OAuth providerごとのstate/nonce/PKCE検証。
 内部 POST /internal/v1/generations {kind,capacity,schoolType,requiredName?,lowerBound?,upperBound?,excludedNames?,gender?}→202 {creationId}; GET /internal/v1/generations/{id}→{status:PENDING/RUNNING/SUCCEEDED/FAILED,result?,errorCode?}; POST /internal/v1/generations/{id}/ack→204。生成不能は明示コード。タイムアウト・リトライ・ACK冪等。実装時OpenAPIに全DTO/例/権限/状態遷移を確定し契約テストを作る。
+
+## 通信方式・実装
+本書のサーバーAPIはTypeScript/Expressで実装する。共有API型と実行時入力検証を使用する。メイン/名簿生成/ローカル間のサーバーAPIはRESTのまま維持し、定期ポーリングをWebSocketへ変更しない。学園ローカルシステムとOBSブラウザソース・ドック間のローカル通信はONECOMME_PLUGIN.mdに従う。OBS本体への直接接続APIは設けない。
