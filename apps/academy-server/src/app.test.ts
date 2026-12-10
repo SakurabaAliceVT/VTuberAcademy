@@ -1,6 +1,6 @@
 import express from "express";
 import request from "supertest";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { errorHandler } from "./api-errors.js";
 import { createApp } from "./app.js";
 import { requestIdMiddleware } from "./request-id.js";
@@ -44,5 +44,19 @@ describe("academy-server HTTP boundary", () => {
     });
     expect(response.body.requestId).toMatch(/^[0-9a-f-]{36}$/i);
     expect(JSON.stringify(response.body)).not.toContain("sensitive internal detail");
+  });
+
+  it("delegates errors after response headers have been sent", () => {
+    const next = vi.fn();
+    const error = new Error("stream failed");
+
+    errorHandler(
+      error,
+      {} as never,
+      { headersSent: true } as never,
+      next
+    );
+
+    expect(next).toHaveBeenCalledExactlyOnceWith(error);
   });
 });

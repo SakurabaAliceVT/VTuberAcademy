@@ -14,11 +14,16 @@ export function notFoundHandler(_request: Request, response: ApiResponse): void 
 }
 
 export const errorHandler: ErrorRequestHandler<unknown, ApiErrorResponse, unknown, unknown, RequestLocals> = (
-  _error,
+  error,
   _request,
   response,
-  _next
+  next
 ): void => {
+  if (response.headersSent) {
+    next(error);
+    return;
+  }
+
   const apiResponse = response as ApiResponse;
   apiResponse.setHeader("Cache-Control", "no-store");
   apiResponse.status(500).json({
