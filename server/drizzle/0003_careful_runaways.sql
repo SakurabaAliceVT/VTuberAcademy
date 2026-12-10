@@ -1,0 +1,2 @@
+ALTER TABLE "admission_requests" ADD CONSTRAINT "admission_requests_enrollment_tenant_fk" FOREIGN KEY ("academy_id","confirmed_enrollment_id") REFERENCES "public"."enrollments"("academy_id","id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "operators" ADD CONSTRAINT "operators_enrollment_tenant_fk" FOREIGN KEY ("academy_id","enrollment_id") REFERENCES "public"."enrollments"("academy_id","id") ON DELETE no action ON UPDATE no action;
