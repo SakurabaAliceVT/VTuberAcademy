@@ -4,13 +4,13 @@ import type {
   DisplayQueueName,
   DisplayQueueReceipt,
   DisplayQueueSnapshot,
-  DisplayQueueStore,
+  LocalPersistencePort,
   JsonValue
 } from "./display-queue-port.js";
 
 export class LocalDisplayQueue {
   constructor(
-    private readonly store: DisplayQueueStore,
+    private readonly store: LocalPersistencePort,
     private readonly idFactory: DisplayQueueIdFactory
   ) {}
 
@@ -26,6 +26,7 @@ export class LocalDisplayQueue {
   ): Promise<DisplayQueueItem<TPayload>> {
     return this.store.transact<TPayload, DisplayQueueItem<TPayload>>(queue, (current) => {
       const item: DisplayQueueItem<TPayload> = {
+        queue,
         id: this.idFactory.create(),
         sequence: current.nextSequence,
         payload: structuredClone(payload)
@@ -64,7 +65,13 @@ export class LocalDisplayQueue {
   acknowledge(queue: DisplayQueueName, receipt: DisplayQueueReceipt): Promise<boolean> {
     return this.store.transact<JsonValue, boolean>(queue, (current) => {
       const active = current.active;
-      if (active === null || active.id !== receipt.id || active.sequence !== receipt.sequence) {
+      if (
+        active === null ||
+        receipt.queue !== queue ||
+        active.queue !== queue ||
+        active.id !== receipt.id ||
+        active.sequence !== receipt.sequence
+      ) {
         return { snapshot: current, result: false };
       }
       return {

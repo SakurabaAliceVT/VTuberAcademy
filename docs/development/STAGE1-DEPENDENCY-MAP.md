@@ -19,12 +19,12 @@ T31/T32 are also release gates for every affected feature even if mocks pass. A 
 
 | Slice | State | Notes |
 |---|---|---|
-| 1A: pnpm workspace, strict TypeScript, Express process shells, CI/typecheck/lint/test/build | APPROVED at `827e4d2` | `pnpm verify` passes. Contains only process liveness endpoints; no business APIs or DB access. Liveness tests are in-process tests, not external integration evidence |
+| 1A: pnpm workspace, strict TypeScript, Express process shells, CI/typecheck/lint/test/build | APPROVED at `827e4d2` | Main Express shell is consolidated under the user-created `server/` path. It contains only liveness/error-boundary endpoints; no business API or DB access. Liveness tests are in-process tests, not external integration evidence |
 | 1B: shared REST/OpenAPI error contract and Express error boundary | APPROVED at `a1a8255` | No OneComme/OBS dependency. No business endpoint or external adapter is claimed complete |
 | 1C: Nuxt admin/public app shells | APPROVED at `7eaf5a2` | Shell pages only; no business flows, authentication, authorization, or API integration. Nuxt typecheck/build are local framework checks |
 | 1D: Compose for PostgreSQL ×2 and S3-compatible service | APPROVED at `eaaf234`; Compose config validated; service start unverified | `docker compose config --quiet` passes. Docker Engine was unavailable for `up --wait`; no live service result is claimed. ORM/migration and production object storage remain undecided |
 | 1E-a.1: pure display-queue state and persistence port with in-memory fake | APPROVED at `d09c9e0`; T24 partial local tests only | Covers FIFO, independent permit/card queues, active redelivery, matched/idempotent ACK, pending-only clear, and serialized fake-store updates. Does not implement SQLite persistence, OneComme SDK, OBS transport, or a real adapter |
-| 1E-a.2: requirement-level OneComme event and OBS local-transport ports | Next independent task | Define only semantics explicitly in requirements; SDK payload/lifecycle and OBS/CEF/host behavior remain unknown. REST/polling remains the baseline; no WebSocket is added |
+| 1E-a.2: requirement-level OneComme event and OBS local-transport ports | Implemented locally; independent review pending | TypeScript ports distinguish normalized OneComme events, local business handler, main-server REST/polling, plugin-local persistence, browser source, and custom dock. No concrete SDK or OBS transport is implemented. SDK payload/lifecycle and OBS/CEF/host behavior remain unknown. Ports are protocol-neutral; REST/polling remains the baseline; no WebSocket is added |
 | 1E-b: OneComme SDK, local store, OAuth and OBS host/transport integration | Waiting on T31/T32 evidence | Real adapter implementation and acceptance are blocked by corresponding evidence; WebSocket remains optional and REST/polling is retained |
 
 ## Verification evidence by slice
@@ -33,6 +33,10 @@ Stage 1B uses in-process Supertest with Express app factories. These local HTTP 
 
 Stage 1E-a.1 tests the queue state machine with an in-memory `DisplayQueueStore` fake. This verifies domain behavior against the test double only; it does not verify SQLite persistence, plugin lifecycle, SDK events, OBS/browser transport, or T31/T32.
 
+Stage 1E-a.2 queue tests continue to use the in-memory fake. Save-failure behavior is simulated before the fake commits its snapshot; reconnect restoration means constructing a new service over the same in-memory store, not process restart or SQLite durability. Queue isolation, invalid/cross-queue ACKs, active retention, and concurrent idempotence are domain checks only. SQLite transaction durability, crash recovery, and real disconnect/reconnect are still pending T31/T32/device evidence.
+
+The normalized OneComme event, main-server REST/polling, local persistence (existing `DisplayQueueStore`), browser-source, and custom-dock responsibilities are represented by TypeScript ports only. No concrete SDK, network transport, SQLite adapter, OBS adapter, or `express-ws` endpoint is claimed implemented.
+
 ## Current slice environment
 
 - Node.js v24.21.0, pnpm 11.25.0. The workspace is pinned to the Node 24 LTS line; OneComme's embedded runtime compatibility is still a T31 question.
@@ -40,7 +44,7 @@ Stage 1E-a.1 tests the queue state machine with an in-memory `DisplayQueueStore`
 
 ## Next work
 
-1. Stage 1A–1D and 1E-a.1 are approved; proceed to 1E-a.2 ports grounded in the written requirements.
+1. Stage 1A–1D and 1E-a.1 are approved; 1E-a.2 ports and additional queue boundary tests are implemented locally and await independent review.
 2. Keep 1E-b and affected feature acceptance pending until corresponding T31/T32 evidence is available.
 3. Maintain explicit mock-only status; never treat fake or local Compose validation as external integration evidence.
 4. Do not mark Stage 1 complete or clear release gates based on scaffolding or mocks.
