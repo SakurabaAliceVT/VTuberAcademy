@@ -6,11 +6,11 @@
 
 - 現在ブランチ: `codex/feature/project-initialization`（origin/masterの仕様変更をマージ済み）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: origin/masterの仕様を取り込み済み。段階1Aは実装・独立レビューAPPROVED。段階1BのREST/OpenAPIエラー契約スライスを実装中。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
-- レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成は `docs/reviews/TS-STAGE0-PLAN.md`、Stage 1Aは `docs/reviews/STAGE1A-REVIEW.md`。
-- 実装タスク: Stage 1Aは独立レビュー承認済み。Stage 1Bは実装・ローカル検証済み、コミット後の独立レビュー待ち。正式な完了タスクはなし。origin/master由来の仕様はCodex管理ブランチへ取り込み済み。
+- 作業ツリー: origin/masterの仕様を取り込み済み。段階1Aは実装・独立レビューAPPROVED。段階1BのREST/OpenAPIエラー契約スライスは実装・ローカル検証済み・独立レビューAPPROVED。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
+- レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成は `docs/reviews/TS-STAGE0-PLAN.md`、Stage 1Aは `docs/reviews/STAGE1A-REVIEW.md`、Stage 1Bは `docs/reviews/STAGE1B-REVIEW.md`。
+- 実装タスク: Stage 1AおよびStage 1Bは独立レビュー承認済み。正式な完了タスクはなし。origin/master由来の仕様はCodex管理ブランチへ取り込み済み。
 - Stage 1Aの型検査/lint/unit test/build: `pnpm verify` 成功（Node 24.21.0/pnpm 11.25.0）。これはローカルスケルトンの確認で、T31/T32実機検証ではない。
-- レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画文書のみ）。Stage 1Aは `827e4d292defb25c6ca7669447bf619ca61294dddc7454eeb0c2959f3874fd55` でAPPROVED。Stage 1Bは未レビュー。
+- レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画文書のみ）。Stage 1Aは `827e4d292defb25c6ca7669447bf619ca61294dddc7454eeb0c2959f3874fd55`、Stage 1Bは `a1a8255af216b1a0e0417c848f52c1bd7c31856c9871f7827a6aea60ea0ef635` でAPPROVED。
 - push / PR: push状態はローカル `.git/codex/branch-ownership.json` に記録。PR未発行。masterへの変更なし。
 
 ## タスク
@@ -18,7 +18,7 @@
 | 段階 | タスク | 状態 | 依存・次の作業 |
 |---|---|---|---|
 | 0 | OneComme SDK・規約・OBS・OAuth検証 (T31) と通信境界 (T32) | 計画レビュー済み、実機未検証 | `docs/decisions/0001-stage0-validation-plan.md` の行列を実施 |
-| 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 分割実施中（1A実装・レビュー済み、1B実装中） | 依存関係と実機待ちは `docs/development/STAGE1-DEPENDENCY-MAP.md` を参照。Stage 1全体とリリースゲートはT31/T32待ち |
+| 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 分割実施中（1A・1Bレビュー済み） | 依存関係と実機待ちは `docs/development/STAGE1-DEPENDENCY-MAP.md` を参照。Stage 1全体とリリースゲートはT31/T32待ち |
 | 2–13 | TASKS.md記載の実装 | 未着手 | 先行段階の完了後 |
 
 ## 環境確認
