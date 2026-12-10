@@ -1,6 +1,6 @@
 # VTuberAcademy
 
-TypeScript monorepo for the multi-academy service. The current workspace contains minimal Express process scaffolds; no business API, database, OneComme integration, or OBS transport is implemented yet.
+TypeScript monorepo for the multi-academy service. The main Express process is under `server/`; the name generator and Nuxt applications remain under `apps/`. These are still minimal scaffolds: no business API, database integration, OneComme adapter, or OBS transport is implemented yet.
 
 ## Prerequisites
 
@@ -19,7 +19,7 @@ pnpm verify
 Run the API process skeletons in separate terminals:
 
 ```sh
-pnpm --filter @vtuber-academy/academy-server dev
+pnpm --filter @sakurabaalicevt/vtuberacademy dev
 pnpm --filter @vtuber-academy/name-generator dev
 ```
 

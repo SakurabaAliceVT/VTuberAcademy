@@ -1,25 +1,16 @@
 {
-    "compilerOptions": {
-        "noImplicitAny": false,
-        "noEmitOnError": true,
-        "removeComments": false,
-        "sourceMap": true,
-        "target": "ESNext",
-        "lib": ["ES2022", "DOM", "DOM.Iterable"],
-        "strict": true,
-        "rootDir": "src/",
-        "outDir": "dist/",
-        "module": "esnext",
-        "moduleResolution": "Bundler",
-        "esModuleInterop": true,
-        "skipLibCheck": true,
-        "allowJs": true,
-        "declaration": true
-    },
-    "include": ["src/**/*"],
-    "exclude": ["src/**/*.test.ts"],
-    "ts-node": {
-        "esm": true,
-        "experimentalSpecifierResolution": "node"
-    }
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "sourceMap": true,
+    "declaration": true,
+    "allowJs": false,
+    "noEmit": false
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
 }
