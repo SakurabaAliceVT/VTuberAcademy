@@ -15,7 +15,7 @@
 - 学園ローカルシステムとOBSブラウザソース・カスタムブラウザドック：ローカル通信。初期状態取得、操作要求、表示イベント、状態更新、ACK、再接続を扱う。WebSocketを採用する場合のサーバーはExpress＋express-wsとする。具体的な通信方式とプラグイン内でのホスト可否はSDK/OBS実機検証で確定する。WebSocketの新規導入自体は必須ではない。
 - OBS本体との直接通信、obs-websocket APIの利用は要求しない。
 ## 実装構成（技術選択）
-pnpm WorkspacesによるTypeScriptモノレポ（server, apps/name-generator, apps/admin-web, apps/public-web, apps/onecomme-plugin, packages/api-contracts等）。共通ビルド・型共有と独立デプロイを両立する。tsconfig strictを有効化。Expressのroutes/controllers、application/services、domain、repositories/infrastructure、middlewareを分離し、Controllerから直接DBを操作しない。通信境界で実行時バリデーションを行い、DTOとDBモデルを分離する。ORM・マイグレーションツールは別途選定。DBは論理的にも物理的接続権限を分離。REST /api/v1、OpenAPI生成。時刻UTC保存、画面JST、日付のみの値はISO 8601 YYYY-MM-DD文字列または同等の日付専用型とし、時刻やタイムゾーン変換を混入させない。UUID内部ID。構成値・秘密は環境注入。開発用ComposeはPG×2とS3互換・サービスを含む。本番構成は負荷実測後決定。固定のクラウド製品は要求しない。
+pnpm WorkspacesによるTypeScriptモノレポ（server, apps/name-generator, apps/admin-web, apps/public-web, apps/onecomme-plugin, packages/api-contracts等）。共通ビルド・型共有と独立デプロイを両立する。tsconfig strictを有効化。Expressのroutes/controllers、application/services、domain、repositories/infrastructure、middlewareを分離し、Controllerから直接DBを操作しない。通信境界で実行時バリデーションを行い、DTOとDBモデルを分離する。学園メインサーバーと名簿生成サーバーのPostgreSQLデータアクセスはDrizzle ORM 0.45系、Drizzle Kit 0.31系、node-postgresを使用し、厳密な安定版を固定する。生成SQLマイグレーションをレビュー・管理し、競合制御やDB固有機能はパラメーター化SQLをトランザクション内で使用する。選定根拠と制限は `docs/decisions/0005-postgresql-data-access.md` を参照。OneCommeプラグイン内SQLiteのドライバー/ORMはT31実機検証後に別途選定する。DBは論理的にも物理的接続権限を分離。REST /api/v1、OpenAPI生成。時刻UTC保存、画面JST、日付のみの値はISO 8601 YYYY-MM-DD文字列または同等の日付専用型とし、時刻やタイムゾーン変換を混入させない。UUID内部ID。構成値・秘密は環境注入。開発用ComposeはPG×2とS3互換・サービスを含む。本番構成は負荷実測後決定。固定のクラウド製品は要求しない。
 ## 同時実行
 学園→学年→クラス→席の順で行ロック、同一学園学籍/申請は一意制約、競合は409で再取得。生成や写真更新等外部I/Oはジョブ化。操作キーと結果を記録し同一要求の再送で副作用を増やさない。ローカルイベントは24時間以内再送、期限切れ可視化。ログにはコメント本文禁止。
 ## 監視と復旧

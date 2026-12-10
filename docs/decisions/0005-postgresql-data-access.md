@@ -1,7 +1,7 @@
 # 0005: PostgreSQL data-access and migration tooling
 
 - Date: 2026-12-11 (JST)
-- Status: proposed for independent review; do not treat the implementation as started
+- Status: approved for PostgreSQL implementation; implementation not yet started
 - Scope: main academy server and name-generator PostgreSQL databases only
 
 ## Decision
