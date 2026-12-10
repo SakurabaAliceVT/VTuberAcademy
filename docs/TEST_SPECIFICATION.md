@@ -1,5 +1,5 @@
 # テスト仕様・受入基準
-Java JUnit/Mockito、PG実DB結合(Testcontainers)、Nuxt unit/E2E(Playwright)、plugin SDK mockと実機、OpenAPI契約。実ユーザーデータ禁止、乱数seed注入、時計固定。各ケースで事前条件・操作・期待結果・失敗時無副作用を記録。
+TypeScript/Vitest、Express APIテスト(Supertest)、PG実DB結合(Testcontainers for Node.js)、Nuxt unit/E2E(Playwright)、plugin SDK mockと実機、OpenAPI契約。実ユーザーデータ禁止、乱数seed注入、時計固定。各ケースで事前条件・操作・期待結果・失敗時無副作用を記録。
 |ID|検証|期待|
 |---|---|---|
 |T01|複数学園で同一人物、他学園ID改竄|独立在籍、他学園アクセス拒否|
@@ -33,5 +33,6 @@ Java JUnit/Mockito、PG実DB結合(Testcontainers)、Nuxt unit/E2E(Playwright)�
 |T29|180日休止、廃校30日、復旧|休止再開、期限内復元、期限後消去|
 |T30|監査/ログ、PITR+S3復元|秘密/本文なし、1年、RPO/RTO測定|
 |T31|規約/SDK/OBS/OAuth実機検証|全必要能力を証拠付き確認、不能項目報告|
+|T32|通信境界・ローカル通信方式|サービス間RESTとポーリング維持、OBSブラウザソース・ドックが学園ローカルシステムに接続、OBS本体・わんコメ非公開WSへの直接接続なし。WebSocket採用時はexpress-wsの互換性、認可、Origin、再接続、ACKを検証|
 ## リリース判定
 全必須受入ケース合格、未実施を成功扱いしない。権限/競合/プライバシー/障害復旧の重大不具合ゼロ。開発環境のモック成功だけで実機対応済みとしない。
