@@ -24,7 +24,7 @@ T31/T32 are also release gates for every affected feature even if mocks pass. A 
 | 1C: Nuxt admin/public app shells | APPROVED at `7eaf5a2` | Shell pages only; no business flows, authentication, authorization, or API integration. Nuxt typecheck/build are local framework checks |
 | 1D: Compose for PostgreSQL ×2 and S3-compatible service | APPROVED at `eaaf234`; Compose config validated; service start unverified | `docker compose config --quiet` passes. Docker Engine was unavailable for `up --wait`; no live service result is claimed. ORM/migration and production object storage remain undecided |
 | 1E-a.1: pure display-queue state and persistence port with in-memory fake | APPROVED at `d09c9e0`; T24 partial local tests only | Covers FIFO, independent permit/card queues, active redelivery, matched/idempotent ACK, pending-only clear, and serialized fake-store updates. Does not implement SQLite persistence, OneComme SDK, OBS transport, or a real adapter |
-| 1E-a.2: requirement-level OneComme event and OBS local-transport ports | Implemented locally; independent review pending | TypeScript ports distinguish normalized OneComme events, local business handler, main-server REST/polling, plugin-local persistence, browser source, and custom dock. No concrete SDK or OBS transport is implemented. SDK payload/lifecycle and OBS/CEF/host behavior remain unknown. Ports are protocol-neutral; REST/polling remains the baseline; no WebSocket is added |
+| 1E-a.2: requirement-level OneComme event and OBS local-transport ports | APPROVED at `4eada02` | TypeScript ports distinguish normalized OneComme events, local business handler, main-server REST/polling, plugin-local persistence, browser source, and custom dock. No concrete SDK or OBS transport is implemented. SDK payload/lifecycle and OBS/CEF/host behavior remain unknown. Ports are protocol-neutral; REST/polling remains the baseline; no WebSocket is added |
 | 1E-b: OneComme SDK, local store, OAuth and OBS host/transport integration | Waiting on T31/T32 evidence | Real adapter implementation and acceptance are blocked by corresponding evidence; WebSocket remains optional and REST/polling is retained |
 
 ## Verification evidence by slice
@@ -44,7 +44,7 @@ The normalized OneComme event, main-server REST/polling, local persistence (exis
 
 ## Next work
 
-1. Stage 1A–1D and 1E-a.1 are approved; 1E-a.2 ports and additional queue boundary tests are implemented locally and await independent review.
+1. Stage 1A–1D and 1E-a.1–1E-a.2 are approved in independent slices; 1E-b remains blocked only for its corresponding T31/T32-bound real adapters and acceptance.
 2. Keep 1E-b and affected feature acceptance pending until corresponding T31/T32 evidence is available.
 3. Maintain explicit mock-only status; never treat fake or local Compose validation as external integration evidence.
 4. Do not mark Stage 1 complete or clear release gates based on scaffolding or mocks.
