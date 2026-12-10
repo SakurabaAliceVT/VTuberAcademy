@@ -11,7 +11,7 @@
 - 実装済みタスク: なし。
 - 完了した技術検証: なし。
 - レビュー承認済みコミット: `881dd92a7a7b5a17cd985a8eb57a7f1cc9a0ef1bb7bf4e5f6984d3657524574a`（計画文書のみ）。
-- push / PR: レビュー承認済みの文書改訂をCodex管理ブランチにpush予定。PR未発行（T31未完了）。最新push状態はローカル `.git/codex/branch-ownership.json` を参照。
+- push / PR: レビュー承認済みの文書改訂をCodex管理ブランチにpush済み。PR未発行（T31未完了）。最新push状態はローカル `.git/codex/branch-ownership.json` を参照。
 
 ## タスク
 
