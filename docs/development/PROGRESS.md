@@ -7,18 +7,18 @@
 - 現在ブランチ: `codex/feature/project-initialization`（origin/master `99d93244` をマージ済み）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
 - 作業ツリー: origin/master `99d93244` のユーザー初期 `server/` プロジェクトをmerge commit `e0875fd` で統合し、重複するCodexの `apps/academy-server` をユーザーの `server/` に統合。統合commit `ea8725e` は独立レビュー承認済み・push済み。1E-a.2の責務ポートとキュー境界テストはcommit `4eada02` で独立レビュー承認済み・push済み。REST入力検証の1B.1を実装し、ローカル検証済み・独立レビュー待ち。段階1A～1Dおよび1E-a.1も独立レビュー済み。段階1DはCompose構成の静的検証済みだがサービス起動はDocker Engineが起動しておらず未検証。T31/T32の実機検証は必須・未完了。依存関係は `docs/development/STAGE1-DEPENDENCY-MAP.md` に記録。
-- レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成は `docs/reviews/TS-STAGE0-PLAN.md`、Stage 1Aは `docs/reviews/STAGE1A-REVIEW.md`、Stage 1Bは `docs/reviews/STAGE1B-REVIEW.md`、Stage 1Cは `docs/reviews/STAGE1C-REVIEW.md`、Stage 1Dは `docs/reviews/STAGE1D-REVIEW.md`、Stage 1E-a.1は `docs/reviews/STAGE1E-A1-REVIEW.md`、Stage 1E-a.2は `docs/reviews/STAGE1E-A2-REVIEW.md`、ユーザー初期server統合は `docs/reviews/USER-SERVER-INTEGRATION-REVIEW.md`。
-- 実装タスク: Stage 1A～1D、1E-a.1～1E-a.2および`server/`統合commit `ea8725e` は独立レビュー承認済み。Stage 1DのCompose構文確認は成功、Docker Engine不在のためサービス起動は未実施。1E-a.1～1E-a.2はfake・型/ビルド検証の範囲で承認済みだが、SQLite・実OBS通信・再起動/実機切断復旧は未検証。1B.1のAjv検証ヘルパーはサーバー内テスト7件成功、独立レビュー待ち。未実装の業務ルートに検証済みとはみなさない。SDK/OBS実結合はT31/T32待ち。Stage 1は引き続き分割作業中で、全体完了扱いにはしない。
+- レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成は `docs/reviews/TS-STAGE0-PLAN.md`、Stage 1Aは `docs/reviews/STAGE1A-REVIEW.md`、Stage 1Bは `docs/reviews/STAGE1B-REVIEW.md`、Stage 1B.1は `docs/reviews/STAGE1B1-REVIEW.md`、Stage 1Cは `docs/reviews/STAGE1C-REVIEW.md`、Stage 1Dは `docs/reviews/STAGE1D-REVIEW.md`、Stage 1E-a.1は `docs/reviews/STAGE1E-A1-REVIEW.md`、Stage 1E-a.2は `docs/reviews/STAGE1E-A2-REVIEW.md`、ユーザー初期server統合は `docs/reviews/USER-SERVER-INTEGRATION-REVIEW.md`。
+- 実装タスク: Stage 1A～1D、1E-a.1～1E-a.2、1B.1および`server/`統合commit `ea8725e` は独立レビュー承認済み。Stage 1DのCompose構文確認は成功、Docker Engine不在のためサービス起動は未実施。1E-a.1～1E-a.2はfake・型/ビルド検証の範囲で承認済みだが、SQLite・実OBS通信・再起動/実機切断復旧は未検証。1B.1のAjv検証ヘルパーはサーバー内テスト7件成功、独立レビュー承認済み。未実装の業務ルートに検証済みとはみなさない。SDK/OBS実結合はT31/T32待ち。Stage 1は引き続き分割作業中で、全体完了扱いにはしない。
 - Stage 1Aの型検査/lint/unit test/build: `pnpm verify` 成功（Node 24.21.0/pnpm 11.25.0）。これはローカルスケルトンの確認で、T31/T32実機検証ではない。
 - レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画文書のみ）。Stage 1Aは `827e4d292defb25c6ca7669447bf619ca61294dddc7454eeb0c2959f3874fd55`、Stage 1Bは `a1a8255af216b1a0e0417c848f52c1bd7c31856c9871f7827a6aea60ea0ef635`、Stage 1Cは `7eaf5a2ff0a5bb9d4bd6a80f3865665f084179cc41a341ebf9d1324f261117c6`、Stage 1Dは `eaaf2342b9d1d157a1526915ab624f30ec53a7881b0a1436f858042243d52b92`、Stage 1E-a.1は `d09c9e0cc83c0218b19f1c1d13a348188f9397db4f521b02ebedcae4591cfbb1` でAPPROVED。
-- push / PR: `origin/codex/feature/project-initialization` は `e0ad3c9`（1E-a.2 commit `4eada02` と独立承認記録を含む）に一致。PR未発行。masterへの変更なし。
+- push / PR: `origin/codex/feature/project-initialization` は1B.1レビュー記録commitを追加push後に確認する。PR未発行。masterへの変更なし。
 
 ## タスク
 
 | 段階 | タスク | 状態 | 依存・次の作業 |
 |---|---|---|---|
 | 0 | OneComme SDK・規約・OBS・OAuth検証 (T31) と通信境界 (T32) | 計画レビュー済み、実機未検証 | `docs/decisions/0001-stage0-validation-plan.md` の行列を実施 |
-| 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 分割実施中（1B.1レビュー待ち、1E-a.2承認済み、1E-b実機統合待ち） | 依存関係と実機待ちは `docs/development/STAGE1-DEPENDENCY-MAP.md` を参照。Stage 1全体とリリースゲートはT31/T32待ち |
+| 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 分割実施中（1B.1・1E-a.2承認済み、1E-b実機統合待ち） | 依存関係と実機待ちは `docs/development/STAGE1-DEPENDENCY-MAP.md` を参照。Stage 1全体とリリースゲートはT31/T32待ち |
 | 2–13 | TASKS.md記載の実装 | 未着手 | 先行段階の完了後 |
 
 ## 環境確認
