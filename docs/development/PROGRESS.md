@@ -6,18 +6,18 @@
 
 - 現在ブランチ: `codex/feature/project-initialization`（origin/masterの仕様変更をマージ済み）
 - 分岐元: `origin/master` (`8d30d3469f63668fc0e2878703e028d199528103f0c08288523609cbe4f0c932`)
-- 作業ツリー: upstream仕様を `a0d87cd` で取り込み済み。Stage 0/1計画をTypeScript/Express/T32に改訂中（独立レビュー前）。
-- レビュー履歴: 旧T31計画の承認記録は `docs/reviews/STAGE0-PLAN.md`。今回の更新計画はレビュー待ち。
+- 作業ツリー: origin/masterの仕様を取り込み、TypeScript/Express/T31/T32計画改訂を独立レビューでAPPROVED。T31/T32実機検証は未実施。
+- レビュー履歴: 初期計画は `docs/reviews/STAGE0-PLAN.md`、現行技術構成への改訂は `docs/reviews/TS-STAGE0-PLAN.md`。
 - 実装済みタスク: なし。master由来の仕様変更を現Codex管理ブランチへマージ済み。
 - 完了した技術検証: なし。T31/T32は実機未検証。
-- レビュー承認済みコミット: 旧計画案のみ。今回のTypeScript/Express/T32改訂は未レビュー。
-- push / PR: origin/masterを含むマージはローカルCodex管理ブランチ上のみ。今回の変更はレビュー後にCodex管理ブランチへpushする。masterへの変更なし。PR未発行。
+- レビュー承認済みコミット: `413b50ca577fe1d45508eafaba3b0ad3a69d23327aca7bdd4528ed90658bc689`（計画・進捗文書のみ）。
+- push / PR: push状態はローカル `.git/codex/branch-ownership.json` に記録。PR未発行。masterへの変更なし。
 
 ## タスク
 
 | 段階 | タスク | 状態 | 依存・次の作業 |
 |---|---|---|---|
-| 0 | OneComme SDK・規約・OBS・OAuth検証 (T31) と通信境界 (T32) | 計画改訂中、実機未検証 | `docs/decisions/0001-stage0-validation-plan.md` の行列を実施 |
+| 0 | OneComme SDK・規約・OBS・OAuth検証 (T31) と通信境界 (T32) | 計画レビュー済み、実機未検証 | `docs/decisions/0001-stage0-validation-plan.md` の行列を実施 |
 | 1 | TypeScript/pnpm Workspaces、Express/Nuxt、CI、Compose、OpenAPI骨格 | 提案のみ | T31/T32完了後に構築 |
 | 2–13 | TASKS.md記載の実装 | 未着手 | 先行段階の完了後 |
 
