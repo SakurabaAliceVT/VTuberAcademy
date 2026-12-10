@@ -1,0 +1,28 @@
+openapi: 3.1.0
+info:
+  title: VTuberAcademy API
+  version: 0.1.0
+  description: Initial shared error contract. Business endpoints are added in later reviewed slices.
+servers:
+  - url: /api/v1
+paths: {}
+components:
+  schemas:
+    ApiErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+        - requestId
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        requestId:
+          type: string
+          format: uuid
+        fieldErrors:
+          type: object
+          additionalProperties: true
+      additionalProperties: false
