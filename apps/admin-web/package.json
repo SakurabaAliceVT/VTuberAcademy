@@ -1,0 +1,18 @@
+{
+  "name": "@vtuber-academy/admin-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "typecheck": "nuxt prepare && nuxt typecheck",
+    "lint": "eslint app",
+    "build": "nuxt build",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "nuxt": "4.7.1"
+  },
+  "devDependencies": {
+    "vue-tsc": "3.4.1"
+  }
+}

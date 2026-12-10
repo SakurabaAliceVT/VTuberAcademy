@@ -1,7 +1,9 @@
+import vue from "eslint-plugin-vue";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   ...tseslint.configs.recommended,
+  ...vue.configs["flat/essential"],
   {
     files: ["**/*.ts"],
     rules: {
@@ -9,6 +11,12 @@ export default tseslint.config(
     }
   },
   {
-    ignores: ["**/dist/**", "**/node_modules/**", "coverage/**"]
+    files: ["**/app/pages/**/*.vue"],
+    rules: {
+      "vue/multi-word-component-names": "off"
+    }
+  },
+  {
+    ignores: ["**/dist/**", "**/node_modules/**", "**/.nuxt/**", "coverage/**"]
   }
 );

@@ -21,7 +21,7 @@ T31/T32 are also release gates for every affected feature even if mocks pass. A 
 |---|---|---|
 | 1A: pnpm workspace, strict TypeScript, Express process shells, CI/typecheck/lint/test/build | APPROVED at `827e4d2` | `pnpm verify` passes. Contains only process liveness endpoints; no business APIs or DB access. Liveness tests are in-process tests, not external integration evidence |
 | 1B: shared REST/OpenAPI error contract and Express error boundary | APPROVED at `a1a8255` | No OneComme/OBS dependency. No business endpoint or external adapter is claimed complete |
-| 1C: Nuxt admin/public app shells | Next | Can proceed with mocked API contracts; authorization remains server-side |
+| 1C: Nuxt admin/public app shells | Implemented in local candidate; review pending | Shell pages only; no business flows, authentication, authorization, or API integration. Nuxt typecheck/build are local framework checks |
 | 1D: Compose for PostgreSQL ×2 and S3-compatible service | Next | No schema/ORM decision embedded |
 | 1E: plugin SDK adapter/loader/store/OBS local transport | Waiting on T31/T32 evidence | Interface design and fake implementations can be separate, but must not claim integration success |
 
@@ -34,7 +34,7 @@ Current slice verification uses in-process Supertest with Express app factories.
 
 ## Next work
 
-1. Stage 1A and 1B are approved; start the next independent Stage 1 slice (1C or 1D).
+1. Stage 1A and 1B are approved; complete review of 1C, then proceed to the next independent Stage 1 slice (1D).
 2. Proceed through 1C–1D one task/review cycle at a time, maintaining explicit mock-only status.
 3. Keep 1E and affected feature acceptance pending until T31/T32 evidence is available.
 4. Do not mark Stage 1 complete or clear release gates based on scaffolding or mocks.
