@@ -21,6 +21,7 @@ T31/T32 are also release gates for every affected feature even if mocks pass. A 
 |---|---|---|
 | 1A: pnpm workspace, strict TypeScript, Express process shells, CI/typecheck/lint/test/build | APPROVED at `827e4d2` | Main Express shell is consolidated under the user-created `server/` path. It contains only liveness/error-boundary endpoints; no business API or DB access. Liveness tests are in-process tests, not external integration evidence |
 | 1B: shared REST/OpenAPI error contract and Express error boundary | APPROVED at `a1a8255` | No OneComme/OBS dependency. No business endpoint or external adapter is claimed complete |
+| 1B.1: reusable Ajv JSON-body validation and malformed-JSON mapping | Implemented locally; independent review pending | Verifies schemas at the Express boundary and returns safe 400 contracts for invalid JSON/schema. No production business route is wired yet. Independent of T31/T32; tests use an in-process route and contain synthetic values only |
 | 1C: Nuxt admin/public app shells | APPROVED at `7eaf5a2` | Shell pages only; no business flows, authentication, authorization, or API integration. Nuxt typecheck/build are local framework checks |
 | 1D: Compose for PostgreSQL ×2 and S3-compatible service | APPROVED at `eaaf234`; Compose config validated; service start unverified | `docker compose config --quiet` passes. Docker Engine was unavailable for `up --wait`; no live service result is claimed. ORM/migration and production object storage remain undecided |
 | 1E-a.1: pure display-queue state and persistence port with in-memory fake | APPROVED at `d09c9e0`; T24 partial local tests only | Covers FIFO, independent permit/card queues, active redelivery, matched/idempotent ACK, pending-only clear, and serialized fake-store updates. Does not implement SQLite persistence, OneComme SDK, OBS transport, or a real adapter |
@@ -44,9 +45,10 @@ The normalized OneComme event, main-server REST/polling, local persistence (exis
 
 ## Next work
 
-1. Stage 1A–1D and 1E-a.1–1E-a.2 are approved in independent slices; 1E-b remains blocked only for its corresponding T31/T32-bound real adapters and acceptance.
+1. Stage 1A–1D and 1E-a.1–1E-a.2 are approved in independent slices; 1B.1 is under review. 1E-b remains blocked only for its corresponding T31/T32-bound real adapters and acceptance.
 2. Keep 1E-b and affected feature acceptance pending until corresponding T31/T32 evidence is available.
-3. Maintain explicit mock-only status; never treat fake or local Compose validation as external integration evidence.
-4. Do not mark Stage 1 complete or clear release gates based on scaffolding or mocks.
+3. Wire body validation into each business route as it is added; do not claim existing business routes are covered.
+4. Maintain explicit mock-only status; never treat fake or local Compose validation as external integration evidence.
+5. Do not mark Stage 1 complete or clear release gates based on scaffolding or mocks.
 
 Stage 1D uses SeaweedFS only as a single-node S3-compatible local development service. The rationale and limits are in `docs/decisions/0002-local-s3-development-service.md`; this does not fix a production provider or change formal requirements.
